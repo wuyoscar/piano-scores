@@ -6,47 +6,60 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scores">
-<meta name="theme-color" content="#fffdf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1f1f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="乐谱">
+<meta name="theme-color" content="#f6efdc">
+<script>document.documentElement.dataset.paper = localStorage.paper || "cream"</script>
 <link rel="manifest" href="manifest.json">
-<title>Piano Scores</title>
+<title>乐谱</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
+
+<!-- reader -->
 <main id="stage">
   <div id="score"></div>
-  <div id="msg">加载中…</div>
+  <div id="msg"></div>
 </main>
 
-<header>
-  <button id="libBtn" aria-label="曲目">☰ <span id="title"></span></button>
-  <span class="sp"></span>
-  <span id="pg">1 / 1</span>
-  <button id="zoomOut" aria-label="缩小">−</button>
-  <button id="zoomIn" aria-label="放大">+</button>
+<header id="top">
+  <button id="back" class="ic" aria-label="返回曲库">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div id="title"></div>
+  <span id="pg"></span>
+  <button id="paper" class="ic" aria-label="切换纸色"><i></i></button>
+  <div class="seg">
+    <button id="zoomOut" aria-label="缩小谱面"><span class="a-s">A</span></button>
+    <button id="zoomIn" aria-label="放大谱面"><span class="a-l">A</span></button>
+  </div>
 </header>
 
-<div id="shade"></div>
-<aside id="lib">
-  <h2>曲目</h2>
-  <ul id="list"></ul>
-  <button id="open">打开本地文件…</button>
-  <input type="file" id="file" hidden accept=".musicxml,.xml,.mxl,.mei">
-</aside>
+<footer id="player">
+  <button id="play" aria-label="播放 / 暂停">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <span id="time">0:00 / 0:00</span>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="进度">
+  <div class="seg" id="speed">
+    <button id="slow" aria-label="减速">−</button>
+    <button id="tempoV" aria-label="恢复原速">100%</button>
+    <button id="fast" aria-label="加速">+</button>
+  </div>
+</footer>
 
 <div id="mini"></div>
 <div id="hint">点两侧翻页 · 点中间显示或隐藏菜单</div>
 
-<footer>
-  <button id="play" aria-label="播放">▶</button>
-  <span id="time">0:00 / 0:00</span>
-  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="进度">
-  <label>速度
-    <input id="tempo" type="range" min="40" max="150" value="100" step="5">
-    <span id="tempoV">100%</span>
-  </label>
-</footer>
+<!-- library -->
+<section id="home">
+  <div class="wrap">
+    <h1>乐谱</h1>
+    <p id="count">加载中…</p>
+    <div id="grid"></div>
+  </div>
+  <input type="file" id="file" hidden accept=".musicxml,.xml,.mxl,.mei">
+</section>
 
 <script src="https://www.verovio.org/javascript/latest/verovio-toolkit-wasm.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>

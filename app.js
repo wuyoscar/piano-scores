@@ -31,20 +31,27 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 async function start() {
   try {
     scores = await (await fetch('scores/index.json')).json();
-    $('#list').innerHTML = scores.map((s, i) =>
-      `<li><button data-i="${i}"><b>${esc(s.title)}</b><small>${esc(s.composer || '')}</small></button></li>`).join('');
-    const want = decodeURIComponent(location.hash.slice(1)) || localStorage.last;
-    const s = scores.find((x) => x.file === want) || scores[0];
+    renderHome();
+    const s = scores.find((x) => x.file === decodeURIComponent(location.hash.slice(1)));
     if (s) await loadUrl(s.file);
-    else $('#msg').textContent = 'scores/index.json 是空的';
   } catch (e) {
-    $('#msg').textContent = '读不到 scores/index.json：' + e.message;
+    $('#count').textContent = '读不到 scores/index.json：' + e.message;
   }
-  if (!localStorage.hinted) {                        // one-time gesture hint
-    document.body.classList.add('hint');
-    setTimeout(() => document.body.classList.remove('hint'), 6000);
-    localStorage.hinted = 1;
-  }
+}
+
+function renderHome() {
+  $('#count').textContent = `${scores.length} 首`;
+  $('#grid').innerHTML = scores.map((s, i) =>
+    `<button class="card" data-i="${i}"><span class="staff"></span><b>${esc(s.title)}</b>` +
+    `<small>${esc(s.composer || '')}</small>${s.file === localStorage.last ? '<em>继续</em>' : ''}</button>`).join('') +
+    '<button class="card add"><span class="plus">+</span><b>打开本地文件</b><small>MusicXML · MXL · MEI</small></button>';
+}
+
+function goHome() {
+  stop();
+  renderHome();
+  document.body.classList.add('home');
+  history.replaceState(null, '', location.pathname);
 }
 
 async function loadUrl(file) {
@@ -57,7 +64,9 @@ async function loadUrl(file) {
 
 async function loadBuffer(buf, name, title) {
   stop();
-  closeLib();
+  scoreEl.innerHTML = '';
+  document.body.classList.remove('home', 'bare');
+  $('#title').textContent = title || name.replace(/\.\w+$/, '');
   $('#msg').textContent = '排版中…';
   await new Promise((r) => setTimeout(r));          // let the message paint
   setLayoutOptions();
@@ -66,8 +75,6 @@ async function loadBuffer(buf, name, title) {
     : tk.loadData(new TextDecoder().decode(buf));
   if (!ok) { $('#msg').textContent = '无法解析 ' + name; return; }
   current = name;
-  $('#title').textContent = title || name.replace(/\.\w+$/, '');
-  for (const b of $('#list').querySelectorAll('button')) b.classList.toggle('on', scores[b.dataset.i].file === name);
   buildNotes();
   pages = tk.getPageCount();
   pos = 0; active = [];
@@ -75,6 +82,11 @@ async function loadBuffer(buf, name, title) {
   showPage(at ? tk.getPageWithElement(at.id) : 1);
   $('#msg').textContent = '';
   updateClock(0);
+  if (!localStorage.hinted) {                        // one-time gesture hint
+    document.body.classList.add('hint');
+    setTimeout(() => document.body.classList.remove('hint'), 6000);
+    localStorage.hinted = 1;
+  }
 }
 
 function buildNotes() {
@@ -154,7 +166,7 @@ async function play() {
   startPos = pos; startAt = Tone.now() + 0.05;
   playing = true;
   keepAwake();
-  $('#play').textContent = '❚❚';
+  document.body.classList.add('on');
   timer = setInterval(schedule, 25);
   requestAnimationFrame(frame);
 }
@@ -165,7 +177,7 @@ function stop() {
   playing = false;
   clearInterval(timer);
   sampler?.releaseAll();
-  $('#play').textContent = '▶';
+  document.body.classList.remove('on');
 }
 
 // Hand notes to the audio clock a little ahead of time; setInterval alone is too jittery.
@@ -225,8 +237,8 @@ function seek(ms) {
 
 function setRate(r) {
   if (playing) { startPos = curPos(); startAt = Tone.now(); }
-  rate = r;
-  $('#tempoV').textContent = Math.round(r * 100) + '%';
+  rate = Math.round(Math.min(1.5, Math.max(0.4, r)) * 10) / 10;
+  $('#tempoV').textContent = Math.round(rate * 100) + '%';
   updateClock(curPos());
 }
 
@@ -241,17 +253,23 @@ function updateClock(p) {
 $('#play').onclick = () => (playing ? stop() : play());
 $('#zoomIn').onclick = () => setZoom(zoom + 5);
 $('#zoomOut').onclick = () => setZoom(zoom - 5);
-$('#tempo').oninput = (e) => setRate(e.target.value / 100);
+$('#slow').onclick = () => setRate(rate - 0.1);
+$('#fast').onclick = () => setRate(rate + 0.1);
+$('#tempoV').onclick = () => setRate(1);
+$('#back').onclick = goHome;
+const PAPERS = ['cream', 'green', 'white'];              // 米黄 / 豆沙绿 / 白
+$('#paper').onclick = () => {
+  const el = document.documentElement;
+  el.dataset.paper = localStorage.paper = PAPERS[(PAPERS.indexOf(el.dataset.paper) + 1) % PAPERS.length];
+};
 $('#seek').oninput = (e) => seek((e.target.value / 1000) * total);
 $('#seek').onchange = (e) => e.target.blur();
-$('#list').onclick = (e) => {
-  const b = e.target.closest('button');
-  if (b) loadUrl(scores[b.dataset.i].file).catch((err) => ($('#msg').textContent = err.message));
+$('#grid').onclick = (e) => {
+  const c = e.target.closest('.card');
+  if (!c) return;
+  if (c.classList.contains('add')) $('#file').click();
+  else loadUrl(scores[c.dataset.i].file).catch((err) => ($('#msg').textContent = err.message));
 };
-$('#libBtn').onclick = () => document.body.classList.add('lib');
-$('#shade').onclick = closeLib;
-function closeLib() { document.body.classList.remove('lib'); }
-$('#open').onclick = () => $('#file').click();
 $('#file').onchange = async (e) => {
   const f = e.target.files[0];
   if (f) await loadBuffer(await f.arrayBuffer(), f.name);

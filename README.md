@@ -5,10 +5,12 @@ A static web page that displays piano sheet music from MusicXML files and plays 
 - Paged score view sized to the screen; landscape shows two pages side by side.
 - Tap the left or right quarter of the screen to turn pages, tap the middle to show or hide the bars. Swipes, arrow keys and Bluetooth page-turn pedals also work. Pinch or `+` / `−` changes the notation size.
 - Playback with a sampled piano: notes light up as they sound, pages follow, speed is adjustable (40–150%). With the bars showing, tap a note to start from there.
-- Reopens the last piece at the page you left. Keeps the screen awake (over https).
-- "打开本地文件" loads a local `.musicxml` / `.mxl` / `.mei` file without adding it to the repo.
+- A library page lists the pieces; the last one opened is marked.
+- Reopens a piece at the page you left. Keeps the screen awake (over https).
+- Three paper colours (cream, green, white), always light.
+- The "打开本地文件" card loads a local `.musicxml` / `.mxl` / `.mei` file without adding it to the repo.
 
-On an iPad, use Share → Add to Home Screen to run it full screen.
+It is a web page: open the URL in Safari on an iPad. Share → Add to Home Screen is optional and removes the address bar.
 
 ## Adding a piece
 

@@ -1,8 +1,8 @@
 {
-  "name": "Piano Scores",
-  "short_name": "Scores",
+  "name": "乐谱",
+  "short_name": "乐谱",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#fffdf8",
-  "theme_color": "#fffdf8"
+  "background_color": "#f6efdc",
+  "theme_color": "#f6efdc"
 }
