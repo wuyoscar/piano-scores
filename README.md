@@ -8,7 +8,7 @@ A static web page that displays piano sheet music from MusicXML files and plays 
 - A library page lists the pieces; the last one opened is marked.
 - Reopens a piece at the page you left. Keeps the screen awake (over https).
 - Three paper colours (cream, green, white), always light.
-- The "打开本地文件" card loads a local `.musicxml` / `.mxl` / `.mei` file without adding it to the repo.
+- Two modes: 试听 plays the piano sound; 跟弹 is silent, counts in, then moves the highlight and turns pages at the chosen speed for playing along.
 
 It is a web page: open the URL in Safari on an iPad. Share → Add to Home Screen is optional and removes the address bar.
 

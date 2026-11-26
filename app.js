@@ -43,8 +43,7 @@ function renderHome() {
   $('#count').textContent = `${scores.length} 首`;
   $('#grid').innerHTML = scores.map((s, i) =>
     `<button class="card" data-i="${i}"><span class="staff"></span><b>${esc(s.title)}</b>` +
-    `<small>${esc(s.composer || '')}</small>${s.file === localStorage.last ? '<em>继续</em>' : ''}</button>`).join('') +
-    '<button class="card add"><span class="plus">+</span><b>打开本地文件</b><small>MusicXML · MXL · MEI</small></button>';
+    `<small>${esc(s.composer || '')}</small>${s.file === localStorage.last ? '<em>继续</em>' : ''}</button>`).join('');
 }
 
 function goHome() {
@@ -155,12 +154,29 @@ function makeSampler() {
 const curPos = () => (playing ? startPos + (Tone.now() - startAt) * 1000 * rate : pos);
 const firstAt = (ms) => { let i = notes.findIndex((n) => n.t >= ms); return i < 0 ? notes.length : i; };
 
+// Two ways to run the score: 试听 plays the piano sound; 跟弹 is silent and only
+// moves the highlight and turns pages at the chosen speed, for playing along.
+let follow = localStorage.follow === '1', starting = false;
+function setMode(f) {
+  follow = f; localStorage.follow = f ? '1' : '0';
+  for (const b of $('#mode').children) b.classList.toggle('act', (b.dataset.f === '1') === f);
+  if (f) sampler?.releaseAll();
+}
+
 async function play() {
   if (!notes.length || playing) return;
   await Tone.start();                                // must run inside a user gesture
-  if (!sampler) { $('#msg').textContent = '加载钢琴音色…'; sampler = makeSampler(); }
-  await Tone.loaded();
-  $('#msg').textContent = '';
+  if (starting) return;
+  starting = true;
+  try {
+    if (follow) {                                    // silent: count in so hands can get to the keys
+      document.body.classList.add('bare');
+      for (const n of [3, 2, 1]) { $('#msg').innerHTML = `<b class="count">${n}</b>`; await new Promise((r) => setTimeout(r, 800)); }
+    } else {
+      if (!sampler) { $('#msg').textContent = '加载钢琴音色…'; sampler = makeSampler(); }
+      await Tone.loaded();
+    }
+  } finally { starting = false; $('#msg').textContent = ''; }
   if (pos >= total) pos = 0;
   ni = hi = firstAt(pos);
   startPos = pos; startAt = Tone.now() + 0.05;
@@ -186,7 +202,7 @@ function schedule() {
   while (ni < notes.length && notes[ni].t < horizon) {
     const n = notes[ni++];
     const when = Math.max(Tone.now(), startAt + (n.t - startPos) / 1000 / rate);
-    sampler.triggerAttackRelease(Tone.Frequency(n.p, 'midi').toNote(), Math.max(0.08, n.d / 1000 / rate), when);
+    if (!follow && sampler?.loaded) sampler.triggerAttackRelease(Tone.Frequency(n.p, 'midi').toNote(), Math.max(0.08, n.d / 1000 / rate), when);
   }
 }
 
@@ -257,6 +273,8 @@ $('#slow').onclick = () => setRate(rate - 0.1);
 $('#fast').onclick = () => setRate(rate + 0.1);
 $('#tempoV').onclick = () => setRate(1);
 $('#back').onclick = goHome;
+$('#mode').onclick = (e) => { if (e.target.dataset.f) setMode(e.target.dataset.f === '1'); };
+setMode(follow);
 const PAPERS = ['cream', 'green', 'white'];              // 米黄 / 豆沙绿 / 白
 $('#paper').onclick = () => {
   const el = document.documentElement;
@@ -266,16 +284,8 @@ $('#seek').oninput = (e) => seek((e.target.value / 1000) * total);
 $('#seek').onchange = (e) => e.target.blur();
 $('#grid').onclick = (e) => {
   const c = e.target.closest('.card');
-  if (!c) return;
-  if (c.classList.contains('add')) $('#file').click();
-  else loadUrl(scores[c.dataset.i].file).catch((err) => ($('#msg').textContent = err.message));
+  if (c) loadUrl(scores[c.dataset.i].file).catch((err) => ($('#msg').textContent = err.message));
 };
-$('#file').onchange = async (e) => {
-  const f = e.target.files[0];
-  if (f) await loadBuffer(await f.arrayBuffer(), f.name);
-  e.target.value = '';
-};
-
 // Tap zones: outer quarters turn pages, the middle toggles the bars.
 // While the bars are showing, tapping a note starts playback from there instead.
 scoreEl.addEventListener('click', (e) => {

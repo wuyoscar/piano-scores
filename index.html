@@ -41,6 +41,10 @@
   </button>
   <span id="time">0:00 / 0:00</span>
   <input id="seek" type="range" min="0" max="1000" value="0" aria-label="进度">
+  <div class="seg" id="mode">
+    <button data-f="0" aria-label="试听：播放钢琴声">试听</button>
+    <button data-f="1" aria-label="跟弹：静音，按速度自动翻页">跟弹</button>
+  </div>
   <div class="seg" id="speed">
     <button id="slow" aria-label="减速">−</button>
     <button id="tempoV" aria-label="恢复原速">100%</button>
@@ -58,7 +62,6 @@
     <p id="count">加载中…</p>
     <div id="grid"></div>
   </div>
-  <input type="file" id="file" hidden accept=".musicxml,.xml,.mxl,.mei">
 </section>
 
 <script src="https://www.verovio.org/javascript/latest/verovio-toolkit-wasm.js"></script>
