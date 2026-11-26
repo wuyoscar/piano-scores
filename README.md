@@ -17,6 +17,17 @@ It is a web page: open the URL in Safari on an iPad. Share → Add to Home Scree
 1. Put the file in `scores/`.
 2. Add an entry to `scores/index.json`: `{ "title": "...", "composer": "...", "file": "name.musicxml" }`.
 
+## Scores
+
+| Piece | File | Source |
+|---|---|---|
+| J. S. Bach, Prelude in C major BWV 846 | `bach-prelude-c-bwv846.musicxml` | Encoded for this repo |
+| C. Petzold, Minuet in G BWV Anh. 114 | `petzold-minuet-g.mxl` | [musetrainer/library](https://github.com/musetrainer/library), file marked "Public Domain" |
+| F. Chopin, Prelude Op. 28 No. 4 | `chopin-prelude-op28-no4.mxl` | musetrainer/library, file marked "Public Domain" |
+| S. Joplin, The Entertainer (1902) | `joplin-the-entertainer.mxl` | musetrainer/library, file marked "Public Domain" |
+
+Only add works that are in the public domain, from files whose own rights line says so.
+
 ## Running locally
 
 ```bash

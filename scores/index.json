@@ -1,3 +1,6 @@
 [
-  { "title": "G 大调小步舞曲 BWV Anh. 114", "composer": "佩措尔德", "file": "minuet-in-g.musicxml" }
+  { "title": "C 大调前奏曲 BWV 846", "composer": "巴赫", "file": "bach-prelude-c-bwv846.musicxml" },
+  { "title": "G 大调小步舞曲 BWV Anh. 114", "composer": "佩措尔德", "file": "petzold-minuet-g.mxl" },
+  { "title": "e 小调前奏曲 Op. 28 No. 4", "composer": "肖邦", "file": "chopin-prelude-op28-no4.mxl" },
+  { "title": "演艺人 The Entertainer", "composer": "乔普林", "file": "joplin-the-entertainer.mxl" }
 ]
