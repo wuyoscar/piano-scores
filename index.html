@@ -40,17 +40,25 @@
     <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
   </button>
   <span id="time">0:00 / 0:00</span>
+  <span id="tag"></span>
   <input id="seek" type="range" min="0" max="1000" value="0" aria-label="进度">
-  <div class="seg" id="mode">
-    <button data-f="0" aria-label="试听：播放钢琴声">试听</button>
-    <button data-f="1" aria-label="跟弹：静音，按速度自动翻页">跟弹</button>
-  </div>
   <div class="seg" id="speed">
     <button id="slow" aria-label="减速">−</button>
     <button id="tempoV" aria-label="恢复原速">100%</button>
     <button id="fast" aria-label="加速">+</button>
   </div>
+  <button id="moreBtn" class="ic" aria-label="练习选项">
+    <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+  </button>
 </footer>
+
+<div id="more">
+  <div class="row"><span>模式</span><div class="seg" id="mode"><button data-f="0">试听</button><button data-f="1">跟弹</button></div></div>
+  <div class="row"><span>声部</span><div class="seg" id="hand"><button data-h="0">双手</button><button data-h="1">右手</button><button data-h="2">左手</button></div></div>
+  <div class="row"><span>节拍器</span><div class="seg" id="metro"><button data-m="0">关</button><button data-m="1">开</button></div></div>
+  <div class="row"><span>循环</span><div class="seg" id="loop"><button data-l="a">设起点</button><button data-l="b">设终点</button><button data-l="x">清除</button></div></div>
+  <p id="loopV"></p>
+</div>
 
 <div id="mini"></div>
 <div id="hint">点两侧翻页 · 点中间显示或隐藏菜单</div>
@@ -60,6 +68,7 @@
   <div class="wrap">
     <h1>乐谱</h1>
     <p id="count">加载中…</p>
+    <input id="q" type="search" placeholder="搜索曲名或作曲" hidden>
     <div id="grid"></div>
   </div>
 </section>

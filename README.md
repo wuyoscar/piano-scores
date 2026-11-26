@@ -10,14 +10,20 @@ A static web page that displays piano sheet music from MusicXML files and plays 
 - A library page lists the pieces; the last one opened is marked.
 - Reopens a piece at the page you left. Keeps the screen awake (over https).
 - Three paper colours (cream, green, white), always light.
-- Two modes: 试听 plays the piano sound; 跟弹 is silent, counts in, then moves the highlight and turns pages at the chosen speed for playing along.
+- Two modes: 试听 plays the piano sound; 跟弹 is silent, counts in at the tempo, then moves the highlight and turns pages for playing along.
+- Practice options (the `···` button): right hand or left hand only, a metronome, and an A–B loop over any passage.
+- Search appears on the library page once there are seven or more pieces.
 
 It is a web page: open the URL in Safari on an iPad. Share → Add to Home Screen is optional and removes the address bar.
 
 ## Adding a piece
 
-1. Put the file in `scores/`.
-2. Add an entry to `scores/index.json`: `{ "title": "...", "composer": "...", "file": "name.musicxml" }`.
+Put a `.mxl`, `.musicxml` or `.mei` file in `scores/` and push (or use "Add file → Upload files" on GitHub). It appears in the library about a minute later.
+
+- Name the file `Composer - Title.mxl` and the library shows both.
+- To set the title yourself or control the order, add an entry to `scores/index.json`: `{ "title": "...", "composer": "...", "file": "name.mxl" }`. Listed pieces come first.
+
+MuseScore exports MusicXML from File → Export.
 
 ## Scores
 
