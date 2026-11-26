@@ -111,7 +111,9 @@ function setLayoutOptions() {
     scale: zoom,
     pageWidth: Math.max(600, scoreEl.clientWidth / per * 100 / zoom),
     pageHeight: Math.max(600, scoreEl.clientHeight * 100 / zoom),
-    pageMarginLeft: 120, pageMarginRight: 120, pageMarginTop: 80, pageMarginBottom: 80,
+    pageMarginLeft: 120, pageMarginRight: 120, pageMarginBottom: 80,
+    // keep the first system clear of the floating top bar
+    pageMarginTop: Math.max(80, ($('#top').offsetHeight - scoreEl.getBoundingClientRect().top + 10) * 100 / zoom),
     adjustPageHeight: false, breaks: 'auto', footer: 'none',
   });
 }
@@ -313,6 +315,18 @@ let z0 = zoom;
 document.addEventListener('gesturestart', (e) => { e.preventDefault(); z0 = zoom; tx = null; });
 document.addEventListener('gesturechange', (e) => e.preventDefault());
 document.addEventListener('gestureend', (e) => { e.preventDefault(); setZoom(z0 * e.scale); });
+
+// Trackpad pinch arrives as ctrl+wheel. Left alone it magnifies the whole page and
+// pushes the controls off screen, so it resizes the notation instead.
+let wz = null, wAcc = 0;
+addEventListener('wheel', (e) => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  if (document.body.classList.contains('home')) return;
+  wAcc += e.deltaY;
+  clearTimeout(wz);
+  wz = setTimeout(() => { setZoom(zoom * Math.exp(-wAcc / 300)); wAcc = 0; }, 120);
+}, { passive: false });
 
 // Arrow / Page keys also cover Bluetooth page-turn pedals, which send exactly these.
 document.addEventListener('keydown', (e) => {

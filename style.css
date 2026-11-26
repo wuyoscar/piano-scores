@@ -11,7 +11,7 @@ html[data-paper="green"] { --desk: #bfd9bd; --paper: #d5ead2; }
 html[data-paper="white"] { --desk: #e9e9e9; --paper: #ffffff; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--desk); }
-html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; }  /* no pinch or double-tap page zoom */
 body {
   background: var(--paper); color: var(--ink);
   font: 15px/1.4 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
