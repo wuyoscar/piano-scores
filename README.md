@@ -2,6 +2,8 @@
 
 A static web page that displays piano sheet music from MusicXML files and plays it back.
 
+**Open it: <https://wuyoscar.github.io/piano-scores/>**
+
 - Paged score view sized to the screen; landscape shows two pages side by side.
 - Tap the left or right quarter of the screen to turn pages, tap the middle to show or hide the bars. Swipes, arrow keys and Bluetooth page-turn pedals also work. Pinch or `+` / `−` changes the notation size.
 - Playback with a sampled piano: notes light up as they sound, pages follow, speed is adjustable (40–150%). With the bars showing, tap a note to start from there.
