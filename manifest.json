@@ -1,0 +1,8 @@
+{
+  "name": "Piano Scores",
+  "short_name": "Scores",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#fffdf8"
+}
